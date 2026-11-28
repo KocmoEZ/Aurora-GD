@@ -183,7 +183,7 @@ namespace aurora {
 
     bool exportConfig() {
         auto path = Mod::get()->getSaveDir() / "aurora-config.json";
-        std::ofstream file(path, std::ios::binary | std::ios::trunc);
+        std::ofstream file(path.string(), std::ios::binary | std::ios::trunc);
         if (!file) return false;
         file << "{\n  \"format\": 1,\n  \"settings\": {\n";
         bool first = true;
@@ -199,7 +199,7 @@ namespace aurora {
 
     bool importConfig() {
         auto path = Mod::get()->getSaveDir() / "aurora-config.json";
-        std::ifstream file(path, std::ios::binary);
+        std::ifstream file(path.string(), std::ios::binary);
         if (!file) return false;
         std::string json((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
         if (json.size() > 256 * 1024 || json.find("\"settings\"") == std::string::npos) return false;
