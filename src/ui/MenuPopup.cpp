@@ -156,7 +156,10 @@ namespace aurora::ui {
         this->buildHeader();
 
         m_scroll = ScrollLayer::create(CCSize { LIST_W, LIST_H });
-        m_scroll->setPosition({ LIST_X, LIST_Y });
+        // ScrollLayer использует центральную точку привязки (anchor = 0.5, 0.5).
+        // LIST_X и LIST_Y задают левый нижний угол области списка, поэтому
+        // переводим их в координаты центра, иначе список смещается влево и вниз.
+        m_scroll->setPosition({ LIST_X + LIST_W / 2.f, LIST_Y + LIST_H / 2.f });
         m_mainLayer->addChild(m_scroll, 2);
 
         m_statusDot = CCDrawNode::create();
