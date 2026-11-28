@@ -7,7 +7,7 @@
     },
     "id": "local.aurora-menu",
     "name": "Aurora Menu",
-    "version": "v1.2.2",
+    "version": "v1.2.3",
     "developer": "KocmoEZ",
     "description": "Aurora Menu by KocmoEZ: per-level smart start positions, adjustable menu scale, profiles, favorites, themes and JSON configuration import/export. Cheated attempts are never saved.",
     "resources": {
