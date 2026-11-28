@@ -45,7 +45,8 @@ namespace {
 class $modify(AuroraPlayLayer, PlayLayer) {
     struct Fields {
         std::vector<StartPosObject*> startPositions;
-        bool startPositionsSorted = false;\n        bool smartStartApplied = false;
+        bool startPositionsSorted = false;
+        bool smartStartApplied = false;
 
         bool forcedTestMode = false;
         bool savedTestMode = false;
