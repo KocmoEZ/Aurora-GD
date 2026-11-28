@@ -14,7 +14,7 @@ namespace aurora {
         Noclip, NoclipTarget, NoclipFlash, AirJump, AutoClicker, ClickRate,
         NoDeathEffect, NoSpawnEffect, NoTrail, NoWaveTrail, SolidWaveTrail,
 
-        StartPos, AutoPractice, FastRespawn, RespawnDelay, ConfirmExit, NoNewBest,
+        StartPos, SmartStartPos, AutoPractice, FastRespawn, RespawnDelay, ConfirmExit, NoNewBest,
         AccuratePercent, PercentDecimals,
 
         Hitboxes, HitboxTrail, NoShake, NoMirror, NoLightning, NoCircles, NoSpiderDash,
@@ -25,7 +25,7 @@ namespace aurora {
         Hud, HudCorner, HudScale, HudOpacity, HudStatus, HudFps, HudCps, HudProgress,
         HudTime, HudAttempt, HudJumps, HudNoclip, HudClock,
 
-        Accent, ThemeCustom, ThemeRed, ThemeGreen, ThemeBlue, ProfileSlot, PauseButton, DisableCheats, ResetAll, SaveProfile, LoadProfile, ExportConfig, ImportConfig,
+        Accent, ThemeCustom, ThemeRed, ThemeGreen, ThemeBlue, MenuScale, ProfileSlot, PauseButton, DisableCheats, ResetAll, SaveProfile, LoadProfile, ExportConfig, ImportConfig,
 
         Count
     };

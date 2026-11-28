@@ -98,3 +98,10 @@ geode build
 - Existing profile slots and favorites remain persistent.
 
 This is a source ZIP, not a compiled `.geode` file. Building requires a matching Geode SDK and Geometry Dash/Geode target.
+
+
+## Сборка
+Архив `geode-v6.0.0-win.zip`, если он содержит только `Geode.dll`, `Geode.lib`,
+`Geode.pdb`, `GeodeUpdater.exe` и `XInput1_4.dll`, не является Geode SDK:
+для CMake-сборки нужны SDK headers, CMake scripts и bindings. GitHub Actions
+workflow проекта скачивает SDK самостоятельно.

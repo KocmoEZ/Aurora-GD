@@ -138,6 +138,7 @@ namespace aurora::ui {
 
     bool MenuPopup::setup() {
         if (!Popup::init(WIDTH, HEIGHT)) return false;
+        this->setScale(value(Opt::MenuScale));
 
         // Убираем стандартное оформление GD
         m_bgSprite->setVisible(false);
@@ -172,12 +173,10 @@ namespace aurora::ui {
 
         this->buildList();
         this->updateStatus();
-        // Небольшое появление без резкого скачка окна.
+        // Плавное появление через масштаб: CCLayer не поддерживает setOpacity.
         m_mainLayer->setScale(.96f);
-        m_mainLayer->setOpacity(0);
-        m_mainLayer->runAction(CCSpawn::create(
-            CCEaseBackOut::create(CCScaleTo::create(.18f, 1.f)),
-            CCFadeTo::create(.14f, 255), nullptr
+        m_mainLayer->runAction(CCEaseBackOut::create(
+            CCScaleTo::create(.18f, 1.f)
         ));
         this->schedule(schedule_selector(MenuPopup::tick));
         this->tick(0.f);
@@ -465,7 +464,7 @@ namespace aurora::ui {
                 if (next < option.min - .5f) next = option.max;
             }
             setValue(id, next);
-            if (id == Opt::Accent || id == Opt::ThemeCustom || id == Opt::ThemeRed || id == Opt::ThemeGreen || id == Opt::ThemeBlue) {
+            if (id == Opt::Accent || id == Opt::ThemeCustom || id == Opt::ThemeRed || id == Opt::ThemeGreen || id == Opt::ThemeBlue || id == Opt::MenuScale) {
                 queueInMainThread([] {
                     if (s_instance) s_instance->onClose(nullptr);
                     MenuPopup::open();
@@ -480,7 +479,7 @@ namespace aurora::ui {
         // нажатие на значение возвращает значение по умолчанию
         button(face, field, { LIST_W - 55.f, y }, [this, id] {
             setValue(id, aurora::option(id).def);
-            if (id == Opt::Accent || id == Opt::ThemeCustom || id == Opt::ThemeRed || id == Opt::ThemeGreen || id == Opt::ThemeBlue) {
+            if (id == Opt::Accent || id == Opt::ThemeCustom || id == Opt::ThemeRed || id == Opt::ThemeGreen || id == Opt::ThemeBlue || id == Opt::MenuScale) {
                 queueInMainThread([] {
                     if (s_instance) s_instance->onClose(nullptr);
                     MenuPopup::open();

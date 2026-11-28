@@ -57,6 +57,7 @@ namespace aurora {
 
             // ---- Уровень ----
             flag(O::StartPos, "startpos", C::Level, "Переключатель стартпозов", "Q / E или стрелки внизу экрана", false, true),
+            flag(O::SmartStartPos, "smart-startpos", C::Level, "Смарт-стартпоз", "Запоминать выбранный стартпоз отдельно для каждого уровня"),
             flag(O::AutoPractice, "auto-practice", C::Level, "Сразу в практику", "Уровень начинается в режиме практики"),
             flag(O::FastRespawn, "fast-respawn", C::Level, "Своя задержка респавна", "Меняет паузу после смерти"),
             number(O::RespawnDelay, "respawn-delay", C::Level, "Задержка респавна", "Сколько ждать после смерти", .25f, .05f, 2.f, .05f, 2, " с"),
@@ -104,6 +105,7 @@ namespace aurora {
             number(O::ThemeRed, "theme-red", C::Menu, "Красный канал", "RGB: красный", 92.f, 0.f, 255.f, 5.f, 0, ""),
             number(O::ThemeGreen, "theme-green", C::Menu, "Зелёный канал", "RGB: зелёный", 240.f, 0.f, 255.f, 5.f, 0, ""),
             number(O::ThemeBlue, "theme-blue", C::Menu, "Синий канал", "RGB: синий", 190.f, 0.f, 255.f, 5.f, 0, ""),
+            number(O::MenuScale, "menu-scale", C::Menu, "Размер меню", "Масштаб окна от 80% до 120%", 1.f, .8f, 1.2f, .05f, 2, "x"),
             number(O::ProfileSlot, "profile-slot", C::Menu, "Слот профиля", "Профиль для сохранения и загрузки", 1.f, 1.f, 3.f, 1.f, 0, ""),
             flag(O::PauseButton, "pause-button", C::Menu, "Кнопка в паузе", "Значок меню на экране паузы", false, true),
             action(O::DisableCheats, "disable-cheats", C::Menu, "Выключить все читы", "Одним нажатием"),

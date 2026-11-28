@@ -45,7 +45,7 @@ namespace {
 class $modify(AuroraPlayLayer, PlayLayer) {
     struct Fields {
         std::vector<StartPosObject*> startPositions;
-        bool startPositionsSorted = false;
+        bool startPositionsSorted = false;\n        bool smartStartApplied = false;
 
         bool forcedTestMode = false;
         bool savedTestMode = false;
@@ -81,6 +81,35 @@ class $modify(AuroraPlayLayer, PlayLayer) {
 
     void startGame() {
         PlayLayer::startGame();
+
+        // Смарт-стартпоз запоминает X выбранного объекта отдельно для каждого уровня.
+        // Восстанавливаем его только после того, как игра создала список объектов.
+        if (enabled(Opt::SmartStartPos) && !m_fields->smartStartApplied && m_level
+            && m_level->m_levelID > 0 && !m_fields->startPositions.empty()) {
+            m_fields->smartStartApplied = true;
+            auto key = fmt::format("smart-startpos-{}", m_level->m_levelID);
+            float savedX = Mod::get()->getSavedValue<float>(key, -1.f);
+            if (savedX >= 0.f) {
+                auto nearest = *std::min_element(
+                    m_fields->startPositions.begin(), m_fields->startPositions.end(),
+                    [savedX](StartPosObject* a, StartPosObject* b) {
+                        return std::abs(a->getPositionX() - savedX) < std::abs(b->getPositionX() - savedX);
+                    }
+                );
+                if (nearest) {
+                    if (m_startPosObject != nearest) {
+                        nearest->retain();
+                        if (m_startPosObject) m_startPosObject->release();
+                        m_startPosObject = nearest;
+                    }
+                    m_isTestMode = true;
+                    this->resetLevelFromStart();
+                    this->updateVisibility(0.f);
+                    this->updateTestModeLabel();
+                }
+            }
+        }
+
         if (enabled(Opt::AutoPractice) && !m_isPracticeMode) {
             this->togglePracticeMode(true);
         }
@@ -260,6 +289,12 @@ class $modify(AuroraPlayLayer, PlayLayer) {
         }
         // Со стартпоза игра сама не сохраняет прогресс
         m_isTestMode = target != nullptr;
+
+        if (enabled(Opt::SmartStartPos) && m_level && m_level->m_levelID > 0) {
+            auto key = fmt::format("smart-startpos-{}", m_level->m_levelID);
+            Mod::get()->setSavedValue<float>(key, target ? target->getPositionX() : -1.f);
+            (void) Mod::get()->saveData();
+        }
 
         this->resetLevelFromStart();
         this->updateVisibility(0.f);

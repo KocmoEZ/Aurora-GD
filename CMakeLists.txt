@@ -6,7 +6,7 @@ if (APPLE AND NOT IOS)
     set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64")
 endif()
 
-project(AuroraMenu VERSION 1.2.0)
+project(AuroraMenu VERSION 1.2.2)
 
 add_library(${PROJECT_NAME} SHARED
     src/Config.cpp

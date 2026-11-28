@@ -7,9 +7,9 @@
     },
     "id": "local.aurora-menu",
     "name": "Aurora Menu",
-    "version": "v1.2.0",
+    "version": "v1.2.2",
     "developer": "KocmoEZ",
-    "description": "Aurora Menu by KocmoEZ: configurable hotkeys, profiles, favorites, custom RGB themes and JSON configuration import/export. Cheated attempts are never saved.",
+    "description": "Aurora Menu by KocmoEZ: per-level smart start positions, adjustable menu scale, profiles, favorites, themes and JSON configuration import/export. Cheated attempts are never saved.",
     "resources": {
         "fonts": {
             "title": {
