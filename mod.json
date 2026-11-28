@@ -1,0 +1,72 @@
+{
+    "geode": "6.0.0",
+    "gd": {
+        "win": "2.2091",
+        "android": "2.2091",
+        "mac": "2.2091"
+    },
+    "id": "local.aurora-menu",
+    "name": "Aurora Menu",
+    "version": "v1.0.0",
+    "developer": "local",
+    "description": "Custom mod menu: player, level, visual, speed and HUD tools. Cheated attempts are never saved.",
+    "resources": {
+        "fonts": {
+            "title": {
+                "path": "resources/fonts/FiraSans-ExtraBold.ttf",
+                "size": 80,
+                "charset": "32-126,171,183,187,215,1025,1040-1103,1105,8211,8212,8230,8249,8250"
+            },
+            "bold": {
+                "path": "resources/fonts/FiraSans-SemiBold.ttf",
+                "size": 80,
+                "charset": "32-126,171,183,187,215,1025,1040-1103,1105,8211,8212,8230,8249,8250"
+            },
+            "text": {
+                "path": "resources/fonts/FiraSans-Regular.ttf",
+                "size": 80,
+                "charset": "32-126,171,183,187,215,1025,1040-1103,1105,8211,8212,8230,8249,8250"
+            },
+            "mono": {
+                "path": "resources/fonts/AnonymousPro-Bold.ttf",
+                "size": 80,
+                "charset": "32-126,171,183,187,215,1025,1040-1103,1105,8211,8212,8230,8249,8250"
+            }
+        },
+        "files": [
+            "resources/fonts/OFL-*.txt"
+        ]
+    },
+    "settings": {
+        "open-menu": {
+            "type": "keybind",
+            "name": "Open menu",
+            "default": "Tab",
+            "category": "universal"
+        },
+        "startpos-prev": {
+            "type": "keybind",
+            "name": "Previous start position",
+            "default": "Q",
+            "category": "gameplay"
+        },
+        "startpos-next": {
+            "type": "keybind",
+            "name": "Next start position",
+            "default": "E",
+            "category": "gameplay"
+        },
+        "toggle-noclip": {
+            "type": "keybind",
+            "name": "Toggle noclip",
+            "default": [],
+            "category": "gameplay"
+        },
+        "toggle-speedhack": {
+            "type": "keybind",
+            "name": "Toggle speedhack",
+            "default": [],
+            "category": "gameplay"
+        }
+    }
+}
