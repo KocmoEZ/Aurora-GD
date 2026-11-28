@@ -20,7 +20,7 @@ namespace aurora::ui {
         constexpr float GAP = 4.f;
 
         constexpr std::array<char const*, static_cast<size_t>(Category::Count)> CATEGORY_NAMES = {
-            "Игрок", "Уровень", "Визуал", "Скорость", "Инфо-панель", "Меню"
+            "Игрок", "Уровень", "Визуал", "Скорость", "Инфо-панель", "Меню", "Избранное", "О моде"
         };
 
         MenuPopup* s_instance = nullptr;
@@ -172,6 +172,13 @@ namespace aurora::ui {
 
         this->buildList();
         this->updateStatus();
+        // Небольшое появление без резкого скачка окна.
+        m_mainLayer->setScale(.96f);
+        m_mainLayer->setOpacity(0);
+        m_mainLayer->runAction(CCSpawn::create(
+            CCEaseBackOut::create(CCScaleTo::create(.18f, 1.f)),
+            CCFadeTo::create(.14f, 255), nullptr
+        ));
         this->schedule(schedule_selector(MenuPopup::tick));
         this->tick(0.f);
         return true;
@@ -210,7 +217,7 @@ namespace aurora::ui {
         version->setPosition({ center, HEIGHT - 39.f });
         m_mainLayer->addChild(version, 1);
 
-        float y = HEIGHT - 66.f;
+        float y = HEIGHT - 62.f;
         for (size_t i = 0; i < CATEGORY_NAMES.size(); ++i) {
             auto category = static_cast<Category>(i);
             CCSize size { SIDEBAR - 12.f, 25.f };
@@ -235,10 +242,10 @@ namespace aurora::ui {
                 m_search->setString("");
                 this->buildList();
             });
-            y -= 28.f;
+            y -= 22.f;
         }
 
-        auto hint = label("Tab — открыть / закрыть", font::text(), .24f, color::Muted);
+        auto hint = label("Создатель: KocmoEZ", font::text(), .24f, color::Muted);
         hint->setLimitLabelWidth(SIDEBAR - 12.f, .24f, .1f);
         hint->setPosition({ center, 18.f });
         m_mainLayer->addChild(hint, 1);
@@ -287,7 +294,7 @@ namespace aurora::ui {
             bool matches = searching
                 ? lowercase(o.name).find(m_query) != std::string::npos
                     || lowercase(o.hint).find(m_query) != std::string::npos
-                : o.category == s_category;
+                : (s_category == Category::Favorites ? isFavorite(o.id) : o.category == s_category);
             if (matches) found.push_back(&o);
         }
 
@@ -307,7 +314,24 @@ namespace aurora::ui {
             y -= ROW_H + GAP;
         }
 
-        if (found.empty()) {
+        if (s_category == Category::About && !searching) {
+            std::array<std::string, 5> lines = {
+                "AURORA MENU", "Создатель: KocmoEZ",
+                "Инструменты практики и визуальной настройки",
+                "Горячие клавиши: настройки Geode",
+                "Читы отключают сохранение прогресса"
+            };
+            float lineY = height / 2.f + 34.f;
+            for (auto const& line : lines) {
+                auto aboutLine = label(line, font::text(), .31f, color::Text);
+                aboutLine->setLimitLabelWidth(LIST_W - 20.f, .31f, .1f);
+                aboutLine->setPosition({ LIST_W / 2.f, lineY });
+                content->addChild(aboutLine);
+                lineY -= 18.f;
+            }
+        }
+
+        if (found.empty() && s_category != Category::About) {
             auto empty = label("Ничего не найдено", font::text(), .38f, color::Muted);
             empty->setPosition({ LIST_W / 2.f, height / 2.f });
             content->addChild(empty);
@@ -343,6 +367,13 @@ namespace aurora::ui {
         hint->setPosition({ 10.f, 10.f });
         face->addChild(hint);
 
+        // Избранное сохраняется между запусками игры.
+        auto star = chip(isFavorite(id) ? "★" : "☆", { 18.f, 18.f }, color::Window, theme().accent);
+        button(face, star, { LIST_W - 122.f, ROW_H / 2.f }, [this, id] {
+            setFavorite(id, !isFavorite(id));
+            this->buildList();
+        });
+
         if (o.kind == Kind::Toggle) {
             auto track = CCDrawNode::create();
             face->addChild(track);
@@ -375,6 +406,19 @@ namespace aurora::ui {
                 if (id == Opt::DisableCheats) {
                     disableCheats();
                     toast("Все читы выключены");
+                    this->refreshValues();
+                    return;
+                }
+                if (id == Opt::SaveProfile) {
+                    int slot = static_cast<int>(value(Opt::ProfileSlot));
+                    saveProfile(slot);
+                    toast(fmt::format("Профиль {} сохранён", slot));
+                    return;
+                }
+                if (id == Opt::LoadProfile) {
+                    int slot = static_cast<int>(value(Opt::ProfileSlot));
+                    loadProfile(slot);
+                    toast(fmt::format("Профиль {} загружен", slot));
                     this->refreshValues();
                     return;
                 }

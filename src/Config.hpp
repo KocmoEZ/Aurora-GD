@@ -5,7 +5,7 @@
 
 namespace aurora {
 
-    enum class Category { Player, Level, Visual, Speed, Hud, Menu, Count };
+    enum class Category { Player, Level, Visual, Speed, Hud, Menu, Favorites, About, Count };
 
     enum class Kind { Toggle, Number, Choice, Action };
 
@@ -25,7 +25,7 @@ namespace aurora {
         Hud, HudCorner, HudScale, HudOpacity, HudStatus, HudFps, HudCps, HudProgress,
         HudTime, HudAttempt, HudJumps, HudNoclip, HudClock,
 
-        Accent, PauseButton, DisableCheats, ResetAll,
+        Accent, ProfileSlot, PauseButton, DisableCheats, ResetAll, SaveProfile, LoadProfile,
 
         Count
     };
@@ -60,6 +60,10 @@ namespace aurora {
     void loadConfig();
     void disableCheats();
     void resetAll();
+    bool isFavorite(Opt id);
+    void setFavorite(Opt id, bool favorite);
+    void saveProfile(int slot);
+    void loadProfile(int slot);
 
     bool cheatsActive();
     float currentSpeed();

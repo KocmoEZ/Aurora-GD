@@ -41,5 +41,6 @@ namespace aurora::ui {
         std::vector<geode::Function<void()>> m_updaters;
         std::string m_query;
         float m_phase = 0.f;
+        bool m_animating = false;
     };
 }

@@ -52,6 +52,8 @@ $on_mod(Loaded) {
     onKey("startpos-next", [] { switchStartPosition(1); });
     onKey("toggle-noclip", [] { quickToggle(Opt::Noclip); });
     onKey("toggle-speedhack", [] { quickToggle(Opt::Speedhack); });
+    onKey("toggle-autoclicker", [] { quickToggle(Opt::AutoClicker); });
+    onKey("toggle-hitboxes", [] { quickToggle(Opt::Hitboxes); });
 }
 
 class $modify(AuroraMenuLayer, MenuLayer) {

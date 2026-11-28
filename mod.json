@@ -7,9 +7,9 @@
     },
     "id": "local.aurora-menu",
     "name": "Aurora Menu",
-    "version": "v1.0.0",
-    "developer": "local",
-    "description": "Custom mod menu: player, level, visual, speed and HUD tools. Cheated attempts are never saved.",
+    "version": "v1.1.0",
+    "developer": "KocmoEZ",
+    "description": "Aurora Menu by KocmoEZ: practice, visual, speed, HUD, favorites and configuration profiles. Cheated attempts are never saved.",
     "resources": {
         "fonts": {
             "title": {
@@ -65,6 +65,18 @@
         "toggle-speedhack": {
             "type": "keybind",
             "name": "Toggle speedhack",
+            "default": [],
+            "category": "gameplay"
+        },
+        "toggle-autoclicker": {
+            "type": "keybind",
+            "name": "Toggle autoclicker",
+            "default": [],
+            "category": "gameplay"
+        },
+        "toggle-hitboxes": {
+            "type": "keybind",
+            "name": "Toggle hitboxes",
             "default": [],
             "category": "gameplay"
         }

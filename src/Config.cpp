@@ -10,7 +10,7 @@ namespace aurora {
     namespace {
         constexpr char const* TARGETS[] = { "оба", "игрок 1", "игрок 2" };
         constexpr char const* CORNERS[] = { "слева вверху", "справа вверху", "слева внизу", "справа внизу" };
-        constexpr char const* ACCENTS[] = { "аврора", "фиалка", "лазурь", "коралл", "янтарь" };
+        constexpr char const* ACCENTS[] = { "аврора", "фиалка", "лазурь", "коралл", "янтарь", "мята", "розовый", "ледяной", "оранжевый", "монохром" };
 
         Option flag(Opt id, char const* key, Category cat, char const* name, char const* hint, bool cheat = false, bool def = false) {
             float d = def ? 1.f : 0.f;
@@ -96,9 +96,12 @@ namespace aurora {
 
             // ---- Меню ----
             list(O::Accent, "accent", C::Menu, "Цвет акцента", "Тема оформления", ACCENTS),
+            number(O::ProfileSlot, "profile-slot", C::Menu, "Слот профиля", "Профиль для сохранения и загрузки", 1.f, 1.f, 3.f, 1.f, 0, ""),
             flag(O::PauseButton, "pause-button", C::Menu, "Кнопка в паузе", "Значок меню на экране паузы", false, true),
             action(O::DisableCheats, "disable-cheats", C::Menu, "Выключить все читы", "Одним нажатием"),
             action(O::ResetAll, "reset-all", C::Menu, "Сбросить настройки", "Вернуть значения по умолчанию"),
+            action(O::SaveProfile, "save-profile", C::Menu, "Сохранить профиль", "Сохранить текущие настройки в профиль 1"),
+            action(O::LoadProfile, "load-profile", C::Menu, "Загрузить профиль", "Загрузить настройки из профиля 1"),
         };
         return table;
     }
@@ -137,6 +140,35 @@ namespace aurora {
 
     void resetAll() {
         for (auto& o : options()) setValue(o.id, o.def);
+    }
+
+    bool isFavorite(Opt id) {
+        auto const& o = option(id);
+        return Mod::get()->getSavedValue<bool>(std::string("favorite-") + o.key, false);
+    }
+
+    void setFavorite(Opt id, bool favorite) {
+        auto const& o = option(id);
+        Mod::get()->setSavedValue<bool>(std::string("favorite-") + o.key, favorite);
+    }
+
+    void saveProfile(int slot) {
+        if (slot < 1 || slot > 3) return;
+        for (auto const& o : options()) {
+            if (o.kind == Kind::Action) continue;
+            Mod::get()->setSavedValue<float>(fmt::format("profile-{}-{}", slot, o.key), o.value);
+        }
+        (void) Mod::get()->saveData();
+    }
+
+    void loadProfile(int slot) {
+        if (slot < 1 || slot > 3) return;
+        for (auto& o : options()) {
+            if (o.kind == Kind::Action) continue;
+            auto key = fmt::format("profile-{}-{}", slot, o.key);
+            auto saved = Mod::get()->getSavedValue<float>(key, o.def);
+            setValue(o.id, std::isfinite(saved) ? saved : o.def);
+        }
     }
 
     bool cheatsActive() {
