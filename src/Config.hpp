@@ -25,7 +25,7 @@ namespace aurora {
         Hud, HudCorner, HudScale, HudOpacity, HudStatus, HudFps, HudCps, HudProgress,
         HudTime, HudAttempt, HudJumps, HudNoclip, HudClock,
 
-        Accent, ProfileSlot, PauseButton, DisableCheats, ResetAll, SaveProfile, LoadProfile,
+        Accent, ThemeCustom, ThemeRed, ThemeGreen, ThemeBlue, ProfileSlot, PauseButton, DisableCheats, ResetAll, SaveProfile, LoadProfile, ExportConfig, ImportConfig,
 
         Count
     };
@@ -64,6 +64,8 @@ namespace aurora {
     void setFavorite(Opt id, bool favorite);
     void saveProfile(int slot);
     void loadProfile(int slot);
+    bool exportConfig();
+    bool importConfig();
 
     bool cheatsActive();
     float currentSpeed();

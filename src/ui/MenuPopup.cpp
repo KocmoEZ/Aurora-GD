@@ -422,6 +422,16 @@ namespace aurora::ui {
                     this->refreshValues();
                     return;
                 }
+                if (id == Opt::ExportConfig) {
+                    toast(exportConfig() ? "JSON сохранён в папке Aurora Menu" : "Не удалось экспортировать JSON");
+                    return;
+                }
+                if (id == Opt::ImportConfig) {
+                    bool ok = importConfig();
+                    toast(ok ? "Настройки импортированы" : "Файл не найден или повреждён");
+                    this->refreshValues();
+                    return;
+                }
                 resetAll();
                 toast("Настройки сброшены");
                 // тема могла измениться, поэтому пересоздаём окно
@@ -455,7 +465,7 @@ namespace aurora::ui {
                 if (next < option.min - .5f) next = option.max;
             }
             setValue(id, next);
-            if (id == Opt::Accent) {
+            if (id == Opt::Accent || id == Opt::ThemeCustom || id == Opt::ThemeRed || id == Opt::ThemeGreen || id == Opt::ThemeBlue) {
                 queueInMainThread([] {
                     if (s_instance) s_instance->onClose(nullptr);
                     MenuPopup::open();
@@ -470,7 +480,7 @@ namespace aurora::ui {
         // нажатие на значение возвращает значение по умолчанию
         button(face, field, { LIST_W - 55.f, y }, [this, id] {
             setValue(id, aurora::option(id).def);
-            if (id == Opt::Accent) {
+            if (id == Opt::Accent || id == Opt::ThemeCustom || id == Opt::ThemeRed || id == Opt::ThemeGreen || id == Opt::ThemeBlue) {
                 queueInMainThread([] {
                     if (s_instance) s_instance->onClose(nullptr);
                     MenuPopup::open();

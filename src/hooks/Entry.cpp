@@ -54,6 +54,14 @@ $on_mod(Loaded) {
     onKey("toggle-speedhack", [] { quickToggle(Opt::Speedhack); });
     onKey("toggle-autoclicker", [] { quickToggle(Opt::AutoClicker); });
     onKey("toggle-hitboxes", [] { quickToggle(Opt::Hitboxes); });
+    onKey("toggle-practice", [] {
+        if (auto layer = PlayLayer::get()) {
+            layer->togglePracticeMode(!layer->m_isPracticeMode);
+            ui::toast(layer->m_isPracticeMode ? "Практика включена" : "Практика выключена");
+        }
+    });
+    onKey("toggle-hud", [] { toggle(Opt::Hud); ui::MenuPopup::refreshIfOpen(); });
+    onKey("disable-cheats", [] { disableCheats(); ui::toast("Все читы выключены"); ui::MenuPopup::refreshIfOpen(); });
 }
 
 class $modify(AuroraMenuLayer, MenuLayer) {

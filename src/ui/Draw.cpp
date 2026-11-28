@@ -24,6 +24,17 @@ namespace aurora::ui {
             { { 210, 215, 230 }, { 100, 110, 135 } },  // монохром
         }};
         auto index = std::clamp(choice(Opt::Accent), 0, static_cast<int>(themes.size()) - 1);
+        if (enabled(Opt::ThemeCustom)) {
+            auto r = static_cast<GLubyte>(value(Opt::ThemeRed));
+            auto g = static_cast<GLubyte>(value(Opt::ThemeGreen));
+            auto b = static_cast<GLubyte>(value(Opt::ThemeBlue));
+            auto second = ccColor3B{
+                static_cast<GLubyte>(std::min(255, static_cast<int>(r) + 35)),
+                static_cast<GLubyte>(std::max(0, static_cast<int>(g) - 25)),
+                static_cast<GLubyte>(std::min(255, static_cast<int>(b) + 45))
+            };
+            return { { r, g, b }, second };
+        }
         return themes[index];
     }
 

@@ -89,3 +89,12 @@ geode build
 
 Шрифты Fira Sans и Anonymous Pro распространяются по SIL OFL
 (`resources/fonts/OFL-*.txt`).
+
+## KocmoEZ Edition v1.2.0 additions
+
+- JSON export/import: use **Menu → Экспорт JSON / Импорт JSON**. The file is named `aurora-config.json` and is stored in the mod's Geode save directory. Place a previously exported file there before importing it.
+- Custom RGB theme: enable **Своя тема**, then adjust the red, green and blue channels.
+- Extra configurable Geode keybinds: practice mode, HUD toggle and disable all cheats. Configure them in Geode's mod settings.
+- Existing profile slots and favorites remain persistent.
+
+This is a source ZIP, not a compiled `.geode` file. Building requires a matching Geode SDK and Geometry Dash/Geode target.

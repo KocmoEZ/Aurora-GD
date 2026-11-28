@@ -3,6 +3,10 @@
 #include <Geode/Geode.hpp>
 #include <algorithm>
 #include <cmath>
+#include <filesystem>
+#include <fstream>
+#include <regex>
+#include <sstream>
 
 using namespace geode::prelude;
 
@@ -96,12 +100,18 @@ namespace aurora {
 
             // ---- Меню ----
             list(O::Accent, "accent", C::Menu, "Цвет акцента", "Тема оформления", ACCENTS),
+            flag(O::ThemeCustom, "theme-custom", C::Menu, "Своя тема", "Использовать собственный RGB-цвет"),
+            number(O::ThemeRed, "theme-red", C::Menu, "Красный канал", "RGB: красный", 92.f, 0.f, 255.f, 5.f, 0, ""),
+            number(O::ThemeGreen, "theme-green", C::Menu, "Зелёный канал", "RGB: зелёный", 240.f, 0.f, 255.f, 5.f, 0, ""),
+            number(O::ThemeBlue, "theme-blue", C::Menu, "Синий канал", "RGB: синий", 190.f, 0.f, 255.f, 5.f, 0, ""),
             number(O::ProfileSlot, "profile-slot", C::Menu, "Слот профиля", "Профиль для сохранения и загрузки", 1.f, 1.f, 3.f, 1.f, 0, ""),
             flag(O::PauseButton, "pause-button", C::Menu, "Кнопка в паузе", "Значок меню на экране паузы", false, true),
             action(O::DisableCheats, "disable-cheats", C::Menu, "Выключить все читы", "Одним нажатием"),
             action(O::ResetAll, "reset-all", C::Menu, "Сбросить настройки", "Вернуть значения по умолчанию"),
-            action(O::SaveProfile, "save-profile", C::Menu, "Сохранить профиль", "Сохранить текущие настройки в профиль 1"),
-            action(O::LoadProfile, "load-profile", C::Menu, "Загрузить профиль", "Загрузить настройки из профиля 1"),
+            action(O::SaveProfile, "save-profile", C::Menu, "Сохранить профиль", "Сохранить текущие настройки в выбранный слот"),
+            action(O::LoadProfile, "load-profile", C::Menu, "Загрузить профиль", "Загрузить настройки из выбранного слота"),
+            action(O::ExportConfig, "export-config", C::Menu, "Экспорт JSON", "Сохранить настройки в папку сохранений мода"),
+            action(O::ImportConfig, "import-config", C::Menu, "Импорт JSON", "Загрузить настройки из aurora-config.json"),
         };
         return table;
     }
@@ -169,6 +179,46 @@ namespace aurora {
             auto saved = Mod::get()->getSavedValue<float>(key, o.def);
             setValue(o.id, std::isfinite(saved) ? saved : o.def);
         }
+    }
+
+    bool exportConfig() {
+        auto path = Mod::get()->getSaveDir() / "aurora-config.json";
+        std::ofstream file(path, std::ios::binary | std::ios::trunc);
+        if (!file) return false;
+        file << "{\n  \"format\": 1,\n  \"settings\": {\n";
+        bool first = true;
+        for (auto const& o : options()) {
+            if (o.kind == Kind::Action) continue;
+            if (!first) file << ",\n";
+            first = false;
+            file << "    \"" << o.key << "\": " << o.value;
+        }
+        file << "\n  }\n}\n";
+        return file.good();
+    }
+
+    bool importConfig() {
+        auto path = Mod::get()->getSaveDir() / "aurora-config.json";
+        std::ifstream file(path, std::ios::binary);
+        if (!file) return false;
+        std::string json((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
+        if (json.size() > 256 * 1024 || json.find("\"settings\"") == std::string::npos) return false;
+        bool imported = false;
+        for (auto& o : options()) {
+            if (o.kind == Kind::Action) continue;
+            auto pattern = std::regex("\\\"" + std::string(o.key) + "\\\"\\s*:\\s*(-?[0-9]+(?:\\.[0-9]+)?)");
+            std::smatch match;
+            if (!std::regex_search(json, match, pattern)) continue;
+            try {
+                float parsed = std::stof(match[1].str());
+                if (std::isfinite(parsed)) {
+                    setValue(o.id, parsed);
+                    imported = true;
+                }
+            } catch (...) {}
+        }
+        if (imported) (void) Mod::get()->saveData();
+        return imported;
     }
 
     bool cheatsActive() {

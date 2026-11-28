@@ -6,3 +6,12 @@
 - Added autoclicker and hitbox keybinds.
 - Added smooth popup entrance animation.
 - Added six accent palette presets and About section with KocmoEZ credit.
+
+## v1.2.0 — KocmoEZ Edition
+- Added JSON settings export/import using `aurora-config.json` in the mod save directory.
+- Added a custom RGB accent theme with editable red, green and blue channels.
+- Added Geode keybinds for practice mode, HUD toggle and disabling all cheats.
+- Kept existing saved profiles and favorites.
+- Updated mod metadata and creator information to KocmoEZ.
+
+Build note: this source package requires the Geode SDK to compile into a `.geode` binary. The SDK is not bundled.

@@ -7,9 +7,9 @@
     },
     "id": "local.aurora-menu",
     "name": "Aurora Menu",
-    "version": "v1.1.0",
+    "version": "v1.2.0",
     "developer": "KocmoEZ",
-    "description": "Aurora Menu by KocmoEZ: practice, visual, speed, HUD, favorites and configuration profiles. Cheated attempts are never saved.",
+    "description": "Aurora Menu by KocmoEZ: configurable hotkeys, profiles, favorites, custom RGB themes and JSON configuration import/export. Cheated attempts are never saved.",
     "resources": {
         "fonts": {
             "title": {
@@ -77,6 +77,24 @@
         "toggle-hitboxes": {
             "type": "keybind",
             "name": "Toggle hitboxes",
+            "default": [],
+            "category": "gameplay"
+        },
+        "toggle-practice": {
+            "type": "keybind",
+            "name": "Toggle practice mode",
+            "default": [],
+            "category": "gameplay"
+        },
+        "toggle-hud": {
+            "type": "keybind",
+            "name": "Toggle HUD",
+            "default": [],
+            "category": "gameplay"
+        },
+        "disable-cheats": {
+            "type": "keybind",
+            "name": "Disable all cheats",
             "default": [],
             "category": "gameplay"
         }
